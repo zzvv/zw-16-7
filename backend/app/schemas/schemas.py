@@ -105,6 +105,18 @@ class SKUUpdate(BaseModel):
     warning_days: Optional[int] = None
     is_active: Optional[bool] = None
 
+class SKUImportError(BaseModel):
+    row: int
+    errors: List[str]
+    code: Optional[str] = None
+    name: Optional[str] = None
+
+class SKUImportResult(BaseModel):
+    success_count: int
+    fail_count: int
+    errors: List[SKUImportError]
+    report_token: Optional[str] = None
+
 # Inventory
 class InventoryOut(BaseModel):
     id: int
